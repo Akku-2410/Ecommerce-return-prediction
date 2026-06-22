@@ -1,0 +1,16 @@
+// Calculate Gross Merchandise Value (GMV)
+Gross_GMV = SUM(predicted_orders_output[gross_revenue])
+
+// Calculate the Expected Financial Risk Liability from Predicted Returns
+Predicted_Return_Risk_Liability = 
+SUMX(
+    predicted_orders_output, 
+    predicted_orders_output[gross_revenue] * predicted_orders_output[return_probability_score]
+)
+
+// Calculate Net Revenue Adjusted for Predicted Return Risk
+Risk_Adjusted_Net_Revenue = [Gross_GMV] - [Predicted_Return_Risk_Liability]
+
+// Calculate the Platform Risk Ratio
+Expected_Return_Rate_Percentage = 
+DIVIDE([Predicted_Return_Risk_Liability], [Gross_GMV], 0)
